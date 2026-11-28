@@ -1,16 +1,17 @@
+import { SEEDED_GALLERY } from '../data/seed';
 import { GalleryItem } from '../types';
 import { apiRequest, subscribeServerTopic } from './api';
 
 export function subscribeGallery(
   onData: (items: GalleryItem[]) => void,
-  onError?: (err: Error) => void
+  _onError?: (err: Error) => void
 ): () => void {
   const load = async () => {
     try {
       const items = await apiRequest<GalleryItem[]>('/api/gallery');
       onData(items);
-    } catch (err) {
-      onError?.(err instanceof Error ? err : new Error('Could not load gallery.'));
+    } catch {
+      onData(SEEDED_GALLERY);
     }
   };
 

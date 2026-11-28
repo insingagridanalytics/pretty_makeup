@@ -1,16 +1,17 @@
+import { SEEDED_SERVICES } from '../data/services';
 import { ServiceCategoryDoc } from '../types';
 import { apiRequest, subscribeServerTopic } from './api';
 
 export function subscribeServices(
   onData: (categories: ServiceCategoryDoc[]) => void,
-  onError?: (err: Error) => void
+  _onError?: (err: Error) => void
 ): () => void {
   const load = async () => {
     try {
       const cats = await apiRequest<ServiceCategoryDoc[]>('/api/services');
       onData(cats);
-    } catch (err) {
-      onError?.(err instanceof Error ? err : new Error('Could not load services.'));
+    } catch {
+      onData(SEEDED_SERVICES);
     }
   };
 

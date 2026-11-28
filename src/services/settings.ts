@@ -1,16 +1,17 @@
+import { DEFAULT_SETTINGS } from '../data/seed';
 import { SiteSettings } from '../types';
 import { apiRequest, subscribeServerTopic } from './api';
 
 export function subscribeSettings(
   onData: (settings: SiteSettings) => void,
-  onError?: (err: Error) => void
+  _onError?: (err: Error) => void
 ): () => void {
   const load = async () => {
     try {
       const s = await apiRequest<SiteSettings>('/api/settings');
       onData(s);
-    } catch (err) {
-      onError?.(err instanceof Error ? err : new Error('Could not load settings.'));
+    } catch {
+      onData(DEFAULT_SETTINGS);
     }
   };
 

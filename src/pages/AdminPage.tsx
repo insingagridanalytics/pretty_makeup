@@ -87,6 +87,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Server auth state
   const [authStatus, setAuthStatus] = useState<AuthStatusResponse | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [serverUnavailable, setServerUnavailable] = useState(false);
 
   // Login / First-run setup form state
   const [email, setEmail] = useState('');
@@ -169,6 +170,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       })
       .catch(() => {
         if (!active) return;
+        setServerUnavailable(true);
         setAuthLoading(false);
       });
     return () => {
@@ -618,6 +620,47 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         <div className="bg-white border border-[#D9D5CF] rounded-[2px] p-8 w-full max-w-md text-center">
           <p className="font-serif-display text-xl text-[#161514]">Loading staff portal...</p>
         </div>
+      </div>
+    );
+  }
+
+  // Static host guard (e.g. GitHub Pages)
+  if (!isAuthenticated && serverUnavailable) {
+    return (
+      <div className="min-h-screen bg-[#0B0B0B] flex flex-col justify-between p-4 sm:p-8">
+        <div className="max-w-md w-full mx-auto pt-4 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={onNavigateHome}
+            className="min-h-[44px] inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-white/80 hover:text-[#C9A15B]"
+          >
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back to website</span>
+          </button>
+        </div>
+
+        <div className="max-w-md w-full mx-auto my-10 bg-white border border-[#D9D5CF] border-t-4 border-t-[#C9A15B] rounded-[2px] p-6 sm:p-8 text-center space-y-4">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8C6724]">
+            Pretty Makeup Kigali
+          </p>
+          <h1 className="font-serif-display text-2xl text-[#161514]">
+            Static Preview Mode
+          </h1>
+          <p className="text-sm text-[#5D5A56] leading-relaxed">
+            The public website is running on static hosting. Staff editing requires running the Node server backend.
+          </p>
+          <button
+            type="button"
+            onClick={onNavigateHome}
+            className="w-full min-h-[48px] px-6 bg-[#C9A15B] hover:bg-[#A7803B] text-[#0B0B0B] text-xs font-bold uppercase tracking-[0.14em] rounded-[2px] transition-colors"
+          >
+            Return to Public Website
+          </button>
+        </div>
+
+        <p className="text-center text-xs text-white/50 pb-4">
+          Pretty Makeup Kigali
+        </p>
       </div>
     );
   }

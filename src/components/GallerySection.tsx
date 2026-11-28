@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Instagram, Sparkles } from 'lu
 import { BUSINESS_INFO } from '../data/seed';
 import { LiveInstagramFeedState } from '../services/social';
 import { GalleryItem, InstagramEmbedItem, SiteSettings, SocialFeedItem } from '../types';
+import { resolveAssetUrl } from '../utils/assets';
 import { InstagramEmbedCard } from './InstagramEmbedCard';
 import { InstagramLiveGrid } from './InstagramLiveGrid';
 
@@ -138,7 +139,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({
                       </div>
                     ) : (
                       <img
-                        src={card.imageUrl}
+                        src={resolveAssetUrl(card.imageUrl)}
                         alt={card.caption}
                         referrerPolicy="no-referrer"
                         loading="lazy"

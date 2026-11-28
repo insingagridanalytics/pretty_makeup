@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Camera, RefreshCw, RotateCcw } from 'lucide-react';
 import { SiteSettings } from '../../types';
+import { resolveAssetUrl } from '../../utils/assets';
 
 interface SettingsAdminTabProps {
   draft: SiteSettings;
@@ -70,7 +71,7 @@ export const SettingsAdminTab: React.FC<SettingsAdminTabProps> = ({
             {draft.heroImageUrl ? (
               <>
                 <img
-                  src={draft.heroImageUrl}
+                  src={resolveAssetUrl(draft.heroImageUrl)}
                   alt="Hero preview"
                   referrerPolicy="no-referrer"
                   className="w-20 h-24 object-cover rounded-[2px] border border-[#D9D5CF] shrink-0"

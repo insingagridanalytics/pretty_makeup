@@ -1,3 +1,4 @@
+import { SEEDED_PRODUCTS } from '../data/seed';
 import { Product } from '../types';
 import { apiRequest, subscribeServerTopic } from './api';
 
@@ -15,6 +16,10 @@ export function subscribeProducts(
       const items = await apiRequest<Product[]>(endpoint, {}, options.includeHidden);
       onData(items);
     } catch (err) {
+      if (!options.includeHidden) {
+        onData(SEEDED_PRODUCTS.filter((p) => p.visible));
+        return;
+      }
       onError?.(err instanceof Error ? err : new Error('Could not load products.'));
     }
   };

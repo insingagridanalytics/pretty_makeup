@@ -1,4 +1,5 @@
 let activeAuthToken: string | null = null;
+let staticHostDetected = false;
 
 export function setAuthToken(token: string | null): void {
   activeAuthToken = token;
@@ -6,6 +7,10 @@ export function setAuthToken(token: string | null): void {
 
 export function getAuthToken(): string | null {
   return activeAuthToken;
+}
+
+export function isStaticHostMode(): boolean {
+  return staticHostDetected;
 }
 
 export async function apiRequest<T>(
@@ -24,7 +29,15 @@ export async function apiRequest<T>(
   }
 
   const res = await fetch(path, { ...options, headers });
+  const contentType = res.headers.get('content-type') || '';
   const text = await res.text();
+
+  // Static hosts like GitHub Pages return HTML (e.g. 404.html) for /api/* paths
+  if (path.startsWith('/api/') && !contentType.includes('application/json')) {
+    staticHostDetected = true;
+    throw new Error('Static hosting mode (no backend API).');
+  }
+
   let parsed: unknown = null;
   if (text) {
     try {
@@ -35,6 +48,9 @@ export async function apiRequest<T>(
   }
 
   if (!res.ok) {
+    if (res.status === 404 && path.startsWith('/api/')) {
+      staticHostDetected = true;
+    }
     const errMsg =
       (parsed as { error?: string } | null)?.error ||
       `Request failed (${res.status}).`;
@@ -47,9 +63,12 @@ export async function apiRequest<T>(
 type TopicListener = (topic: string) => void;
 const listeners = new Set<TopicListener>();
 let eventSource: EventSource | null = null;
+let sseFailedOnce = false;
 
 function ensureEventSource(): void {
-  if (typeof window === 'undefined' || eventSource) return;
+  if (typeof window === 'undefined' || eventSource || staticHostDetected || sseFailedOnce) {
+    return;
+  }
   eventSource = new EventSource('/api/events');
   eventSource.onmessage = (event) => {
     try {
@@ -64,8 +83,18 @@ function ensureEventSource(): void {
   eventSource.onerror = () => {
     eventSource?.close();
     eventSource = null;
+    if (staticHostDetected) {
+      sseFailedOnce = true;
+      return;
+    }
+    sseFailedOnce = true;
     if (listeners.size > 0) {
-      window.setTimeout(ensureEventSource, 3000);
+      window.setTimeout(() => {
+        if (!staticHostDetected) {
+          sseFailedOnce = false;
+          ensureEventSource();
+        }
+      }, 5000);
     }
   };
 }

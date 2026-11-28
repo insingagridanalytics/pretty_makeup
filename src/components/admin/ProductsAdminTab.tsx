@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { PRODUCT_CATEGORIES, Product, ProductCategory, ProductDraft } from '../../types';
+import { resolveAssetUrl } from '../../utils/assets';
 import { formatLiveNumberInput, formatRWF, parseNumberInput } from '../../utils/format';
 
 interface ProductsAdminTabProps {
@@ -139,7 +140,7 @@ export const ProductsAdminTab: React.FC<ProductsAdminTabProps> = ({
               {draft.imageUrl ? (
                 <>
                   <img
-                    src={draft.imageUrl}
+                    src={resolveAssetUrl(draft.imageUrl)}
                     alt="Product preview"
                     referrerPolicy="no-referrer"
                     className="w-28 h-28 object-cover rounded-[2px] border border-[#D9D5CF] shrink-0"
@@ -427,7 +428,7 @@ export const ProductsAdminTab: React.FC<ProductsAdminTabProps> = ({
                   </span>
 
                   <img
-                    src={product.imageUrl}
+                    src={resolveAssetUrl(product.imageUrl)}
                     alt={product.name}
                     referrerPolicy="no-referrer"
                     className="w-20 h-20 object-cover rounded-[2px] border border-[#EFEEEC] bg-[#EFEEEC] shrink-0"

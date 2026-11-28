@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Instagram, Layers, Play } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/seed';
 import { LiveInstagramFeedState } from '../services/social';
+import { resolveAssetUrl } from '../utils/assets';
 
 interface InstagramLiveGridProps {
   feedState: LiveInstagramFeedState;
@@ -69,7 +70,7 @@ export const InstagramLiveGrid: React.FC<InstagramLiveGridProps> = ({ feedState 
                   </div>
                 ) : (
                   <img
-                    src={post.imageUrl}
+                    src={resolveAssetUrl(post.imageUrl)}
                     alt={post.caption || 'Pretty Makeup Kigali Instagram post'}
                     referrerPolicy="no-referrer"
                     loading="lazy"
@@ -125,7 +126,7 @@ export const InstagramLiveGrid: React.FC<InstagramLiveGridProps> = ({ feedState 
             className="group relative block w-full overflow-hidden border border-[#C9A15B]/35 rounded-[2px] bg-[#161514]"
           >
             <img
-              src="/assets/aistudio/image_12c5b086.png"
+              src={resolveAssetUrl('/assets/aistudio/image_12c5b086.png')}
               alt="Recent makeup, nail artistry, and bridal beauty posts from @prettymakeup_kigali on Instagram"
               loading="lazy"
               className="w-full h-auto block select-none transition-transform duration-500 group-hover:scale-[1.015]"

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { GalleryItem, GalleryUploadDraftItem, InstagramEmbedItem } from '../../types';
+import { resolveAssetUrl } from '../../utils/assets';
 
 interface GalleryAdminTabProps {
   items: GalleryItem[];
@@ -258,7 +259,7 @@ export const GalleryAdminTab: React.FC<GalleryAdminTabProps> = ({
                       <GripVertical className="w-5 h-5" />
                     </span>
                     <img
-                      src={item.imageUrl}
+                      src={resolveAssetUrl(item.imageUrl)}
                       alt={item.caption || 'Studio photo'}
                       referrerPolicy="no-referrer"
                       className="w-20 h-24 object-cover rounded-[2px] border border-[#EFEEEC] shrink-0 bg-[#EFEEEC]"

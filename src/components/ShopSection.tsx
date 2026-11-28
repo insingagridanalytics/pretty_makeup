@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { MessageCircle, Sparkles } from 'lucide-react';
 import { PRODUCT_CATEGORIES, Product, ProductCategory } from '../types';
+import { resolveAssetUrl } from '../utils/assets';
 import { formatRWF } from '../utils/format';
 import { buildProductOrderMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
@@ -152,7 +153,7 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
                       </div>
                     ) : (
                       <img
-                        src={product.imageUrl}
+                        src={resolveAssetUrl(product.imageUrl)}
                         alt={product.name}
                         referrerPolicy="no-referrer"
                         loading="lazy"

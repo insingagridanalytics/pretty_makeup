@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BUSINESS_INFO } from '../data/seed';
 import { SiteSettings } from '../types';
+import { resolveAssetUrl } from '../utils/assets';
 import { HeroIllustration } from './HeroIllustration';
 
 interface HeroSectionProps {
@@ -73,7 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ settings }) => {
             {hasUploadedHero ? (
               <div className="w-full max-w-[440px] aspect-[4/5] rounded-[2px] overflow-hidden border border-[#C9A15B]/50 shadow-2xl bg-[#161514]">
                 <img
-                  src={settings.heroImageUrl}
+                  src={resolveAssetUrl(settings.heroImageUrl)}
                   alt="Pretty Makeup Kigali beauty studio"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
